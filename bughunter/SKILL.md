@@ -1,6 +1,6 @@
 ---
 name: bughunter
-description: Find and fix material bugs by repeating complete passes over a project until one pass finds nothing worth fixing, then stop and say so. Excludes features, tests, improvements, style, hardening, and edge cases outside supported use. Use only when the user explicitly invokes bughunter or asks for a bug hunt; general review requests do not invoke it.
+description: Finds and fixes material bugs by repeating complete passes over a project until one pass finds nothing worth fixing, then stops and says so. Excludes features, tests, improvements, style, hardening, and edge cases outside supported use. Use only when the user explicitly invokes bughunter or asks for a bug hunt; general review requests or mentioning, reviewing, or editing the skill do not invoke it.
 ---
 
 # bughunter

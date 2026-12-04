@@ -1,6 +1,6 @@
 ---
 name: docpass
-description: Audit project docs for stale, contradictory, redundant, missing, dead, inconsistent, or verbose content; code is truth. Use only when explicitly invoked as a command or user asks for a "doc pass" / "docs pass".
+description: Audits project docs for stale, contradictory, redundant, missing, dead, inconsistent, or verbose content; code is truth. Use only when the user explicitly invokes docpass or asks for a "doc pass" / "docs pass"; mentioning, reviewing, or editing the skill does not invoke it.
 ---
 
 # docpass
@@ -83,6 +83,8 @@ After the report, ask whether to proceed with edits unless the user invoked this
 - Note which code location you used as ground truth.
 
 Don't bundle unrelated doc edits into a single sweeping change — small targeted edits are easier to review and reject piecemeal. Don't invent prose: if a doc is missing and you don't know what tone or depth the project uses elsewhere, copy the style from a comparable nearby doc, or ask.
+
+After applying fixes, re-read the edited sections to verify that updated paths, symbols, internal links, and line references match the code, and inspect `git diff` (when available) to confirm edits stayed targeted to documentation and did not modify code.
 
 ## What not to do
 

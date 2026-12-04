@@ -55,7 +55,7 @@ Used at the start of a session, after a long or compacted session, or whenever t
 
 ## [trust-but-verify](trust-but-verify/SKILL.md)
 
-`trust-but-verify` checks whether an implemented plan matches what was promised. It compares the plan against actual artifacts, version history, and action records to classify items as done, partial, missing, or unverified. It also highlights changes outside the plan. The audit is read-only and relies on evidence rather than the implementing agent's self-report.
+`trust-but-verify` checks whether an implemented plan matches what was promised. It compares the plan against actual artifacts, version history, and action records to classify items as done, partial, missing, or unverified, highlights changes outside the plan, and concludes with a verdict and a prioritized list of follow-up recommendations and out-of-scope decisions. The audit is read-only and relies on evidence rather than the implementing agent's self-report.
 
 Used when you really need to know the agent did what you asked it to do.
 

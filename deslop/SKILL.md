@@ -1,11 +1,11 @@
 ---
 name: deslop
-description: Review a project for AI-slop conditions such as stale assumptions, unnecessary complexity, duplicate concepts, and weak verification. Read-only by default; prioritize evidence-backed recommendations. Use when the user invokes deslop or requests an AI-slop review.
+description: Reviews a project for AI-slop conditions such as stale assumptions, unnecessary complexity, duplicate concepts, and weak verification. Read-only by default; prioritizes evidence-backed recommendations. Use only when the user explicitly invokes deslop or requests an AI-slop review; mentioning, reviewing, or editing the skill does not invoke it.
 ---
 
 # deslop
 
-Produce a review report. Do not modify the project unless the user also requests remediation; follow the remediation section in that case.
+Produce a read-only review report unless the user also requests remediation (see the final section).
 
 Review for unnecessary, incoherent, obsolete, weakly grounded, or insufficiently verified code and project material. These conditions arise when implementation outpaces repository understanding and verification. Detect the conditions; do not infer AI authorship or judge contributors.
 
@@ -14,7 +14,7 @@ Identify where complexity exceeds what requirements justify, assumptions conflic
 ## Scope and boundaries
 
 - Honor the user's scope, including changes since a specified revision; follow related consumers as needed to assess those changes. Otherwise survey source, tests, scripts, configuration, dependencies, project instructions, and maintained documentation. In large projects, prioritize security and data boundaries, shared concepts, and areas with repeated fixes or competing implementations; state what you sampled and omitted.
-- Review and recommend by default. Do not edit project files, write a report into the repository, install dependencies, or commit changes unless requested. An invocation alone does not authorize cleanup.
+- Do not edit project files, write a report into the repository, install dependencies, or commit changes unless requested; an invocation alone does not authorize cleanup.
 - During review, use file reads, searches, and read-only version-control inspection. Do not run formatters, fix modes, installs, migrations, builds, snapshot updates, or commands that invoke write hooks or rewrite lockfiles. A test or diagnostic is allowed only after inspecting its command, configuration, and lifecycle scripts to establish that it needs no project writes or external mutations; direct incidental output to temporary storage outside the project. When unsure, use static evidence and report the limit.
 - Do the job from local evidence. Reaching outside resources yourself (searching the web, fetching or following links, or running commands that contact third-party services) may be unavailable and costs context. If this session has already done so without the user objecting, a targeted check that local evidence cannot settle is acceptable. Never send private code, data, or credentials to an outside service.
 - Capture `git status --porcelain` before and after review when available. Investigate and disclose differences without reverting the user's work or assuming the review caused concurrent edits. Status is a backstop, not permission to run a command: it misses ignored output and external side effects.
@@ -29,7 +29,7 @@ Identify the main execution paths, domain concepts, architectural boundaries, su
 
 Use version-control status and relevant history when available to distinguish current changes, deliberate compatibility, and abandoned transitions. Do not assume the latest commit defines the review scope. Without a requirement or baseline, do not claim a change exceeded its assignment or invent its historical purpose.
 
-Treat uncommitted and untracked work as potentially in progress. Report relevant defects, but do not call incomplete work abandoned or shipped without evidence. If other agents contribute, verify their proposed findings in the actual files before adopting them.
+Treat uncommitted and untracked work as potentially in progress. Report relevant defects, but do not call incomplete work abandoned or shipped without evidence.
 
 Keep asking:
 
@@ -103,14 +103,14 @@ Account for import/package-name differences, optional dependencies, and generate
 
 Before reporting a candidate:
 
-1. Read its surrounding implementation and relevant producers, consumers, or contracts. Search for the existing canonical mechanism when alleging duplication. Cite only files inspected during this review; verify line locations against current file contents, rereading if they changed. Never reconstruct evidence or line numbers from memory or another agent's summary.
+1. Read its surrounding implementation and relevant producers, consumers, or contracts. Search for the existing canonical mechanism when alleging duplication. Cite only files inspected during this review; verify line locations against current file contents, rereading if they changed. Never adopt another agent's proposed findings or reconstruct evidence or line numbers from memory or a summary; verify them in the actual files.
 2. Seek counterevidence: an intentional boundary, supported compatibility case, operational requirement, or independently meaningful test. Resolve contradictions where possible.
 3. State the concrete harm or maintenance cost. A suspicious pattern without an evidenced consequence remains a lead, not confirmed slop.
 4. Recommend the smallest coherent correction and how to verify preservation of required behavior. Prefer deletion, consolidation, simplification, or invariant enforcement when justified; do not reflexively add wrappers, knobs, frameworks, tests, or process.
 
 Classify each retained finding by:
 
-- **Severity:** Critical for severe security, data-integrity, or core availability exposure; Important for material behavioral defects or recurring maintenance/verification costs; Minor for localized clutter or low-impact drift. Assess the consequence if the concern is true, tied to a specific plausible trigger and reach, not a hypothetical worst case. Thus a plausible silent data-loss path can merit Critical severity with unresolved confidence.
+- **Severity:** Critical for severe correctness, security, data-integrity, or core workflow/availability exposure; Important for material behavioral defects or recurring maintenance/verification costs (do not inflate localized polish to Important); Minor for localized clutter or low-impact drift. Assess the consequence if the concern is true, tied to a specific plausible trigger and reach, not a hypothetical worst case. Thus a plausible silent data-loss path can merit Critical severity with unresolved confidence.
 - **Confidence:** High when direct evidence establishes both the condition and its harm or cost; Medium when substantial evidence leaves a named uncertainty; Low when a key assumption remains unverified. Low-confidence concerns belong in investigation, not a deletion plan. Treat evidence of intentional complexity as a separate, non-actionable outcome.
 - **Scope and action:** Name the affected function, module, subsystem, or repository concern, and the recommended action: delete, consolidate, simplify, enforce, test, document, redesign, or investigate.
 - **Effort and change risk:** Estimate effort as Small (local), Medium (coordinated across files), or Large (cross-system or migration work); use Unknown when evidence is insufficient. Note change risk as Low, Medium, or High with the compatibility, data, or rollback concern behind it. A small deletion can carry high risk.
@@ -128,11 +128,11 @@ For each actionable finding, include:
 - The trigger or contradiction and its concrete consequence; distinguish observation from inference.
 - A specific recommendation, prerequisites or compatibility uncertainty, and the behavior or check that would validate the correction.
 
-Give full detail to the highest-priority findings; compress the rest while preserving evidence and a specific action. Keep the report compact: do not omit serious findings for brevity or manufacture findings to fill categories.
+Give full detail to the highest-priority findings; compress the rest while preserving evidence and a specific action without omitting serious findings for brevity.
 
 Briefly list important unresolved questions and justified complexity that affects the recommendations. End with the first few actions in dependency order and the review's coverage and verification limits, including checks actually run. Do not imply exhaustive review or test execution from static inspection.
 
-If no substantiated findings remain, say so and state the inspected scope and remaining limits. A clean review is a valid result.
+Do not manufacture findings to fill categories. If no substantiated findings remain, say so and state the inspected scope and remaining limits—a clean review is a valid result.
 
 ## If remediation is requested
 

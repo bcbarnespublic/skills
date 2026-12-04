@@ -1,7 +1,9 @@
 ---
 name: boilerplan
-description: Prepare an implementation plan for a task the user describes, including docs and comment updates, clarifying questions as needed, a self-review of the plan, and a final step to commit the implemented changes. Use only when the user explicitly invokes boilerplan or asks to "boilerplan" a task.
+description: Prepares an implementation plan for a task the user describes, including docs and comment updates, clarifying questions as needed, a self-review of the plan, and a final step to commit the implemented changes. Use only when the user explicitly invokes boilerplan or asks to "boilerplan" a task; mentioning, reviewing, or editing the skill does not invoke it.
 ---
+
+# boilerplan
 
 Prepare an implementation plan for the task the user has described. The task may
 appear before or after this invocation in their message, so read the whole message

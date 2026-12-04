@@ -1,6 +1,6 @@
 ---
 name: samepage
-description: Use only when the user explicitly invokes samepage; mentioning, reviewing, or editing the skill does not invoke it. Align the agent with the user about the current project or in-progress work through three rounds of multiple-choice questions targeting consequential uncertainty, answered with compact letter codes.
+description: Use only when the user explicitly invokes samepage; mentioning, reviewing, or editing the skill does not invoke it. Aligns the agent with the user about the current project or in-progress work through three rounds of multiple-choice questions targeting consequential uncertainty, answered with compact letter codes.
 ---
 
 # samepage
