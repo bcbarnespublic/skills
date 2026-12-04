@@ -5,7 +5,7 @@ description: Reviews a project for AI-slop conditions such as stale assumptions,
 
 # deslop
 
-Produce a read-only review report unless the user also requests remediation (see the final section).
+Produce a review report, and stay read-only unless the user also requests remediation (see the final section).
 
 Review for unnecessary, incoherent, obsolete, weakly grounded, or insufficiently verified code and project material. These conditions arise when implementation outpaces repository understanding and verification. Detect the conditions; do not infer AI authorship or judge contributors.
 
@@ -103,7 +103,7 @@ Account for import/package-name differences, optional dependencies, and generate
 
 Before reporting a candidate:
 
-1. Read its surrounding implementation and relevant producers, consumers, or contracts. Search for the existing canonical mechanism when alleging duplication. Cite only files inspected during this review; verify line locations against current file contents, rereading if they changed. Never adopt another agent's proposed findings or reconstruct evidence or line numbers from memory or a summary; verify them in the actual files.
+1. Read its surrounding implementation and relevant producers, consumers, or contracts. Search for the existing canonical mechanism when alleging duplication. Cite only files inspected during this review; verify line locations against current file contents, rereading if they changed. Verify another agent's proposed findings in the actual files before adopting them, and never reconstruct evidence or line numbers from memory or a summary.
 2. Seek counterevidence: an intentional boundary, supported compatibility case, operational requirement, or independently meaningful test. Resolve contradictions where possible.
 3. State the concrete harm or maintenance cost. A suspicious pattern without an evidenced consequence remains a lead, not confirmed slop.
 4. Recommend the smallest coherent correction and how to verify preservation of required behavior. Prefer deletion, consolidation, simplification, or invariant enforcement when justified; do not reflexively add wrappers, knobs, frameworks, tests, or process.

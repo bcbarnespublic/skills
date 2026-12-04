@@ -53,7 +53,7 @@ Throughout the review:
   - **Avoid unnecessary bloat.** Prefer simpler names, smaller local fixes, and reuse of existing project patterns. Each recommendation must name the concrete problem it solves. Do not recommend new tools, processes, abstractions, layers, services, frameworks, tests, or features merely because they are popular elsewhere.
   - **Severity cap.** Findings from documentation, logging, sharing, output polish, and future enhancements are Minor by default unless they create a correctness, usability, security, or maintainability failure.
   - **Severity definitions.** Assess consequence against a specific plausible trigger and reach, not a hypothetical worst case:
-    - **Critical:** Severe correctness, security, data-integrity, or core workflow/availability failures (such as wrong results, lost or corrupted data, a broken or blocked main workflow, or exposed secrets/vulnerabilities).
+    - **Critical:** Severe correctness, security, data-integrity, or core workflow/availability failures (such as wrong results, lost or corrupted data, a broken or blocked main workflow, or exposed credentials/vulnerabilities).
     - **Important:** Material behavioral defects, significant slowdowns, substantive architectural, elegance, simplicity, clarity, or usability flaws that impose ongoing maintenance or user cost, or concrete verification gaps. Do not inflate localized polish or speculative ideas to Important.
     - **Minor:** Localized clutter, style or formatting rough edges, small inefficiencies, or low-impact drift.
   - **Clean reviews are valid.** A high grade with zero Critical or Important findings—or no recommendations at all—is an expected result for well-kept code. Lowering the bar to produce findings is a failure.
@@ -146,7 +146,7 @@ Perform a critical and candid evaluation of the project in the persona of the gr
 
 **Step 15: Self-audit**
 
-Audit the self-consistency and correctness of findings from earlier steps. Double-check that the review adequately covered the agreed scope. Revisit and revise findings from earlier steps as needed.
+Confirm the review covered the agreed scope, revise any earlier finding that a later step contradicts or weakens, and drop or downgrade any finding that lacks evidence or misses the severity bar.
 
 **Step 16: Feedback**
 
