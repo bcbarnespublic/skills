@@ -4,6 +4,8 @@ Agent skills for planning, reviewing, fixing, and verifying project work, using 
 
 ## Using skills together
 
+Each review action should have one owning skill.
+
 Use the skills individually or combine them as the work calls for it. For example:
 
 - **Review, plan, verify:** Use `/professor` to review a project, then `/boilerplan` to plan fixes for the findings you want to address. After accepting and implementing the plan, use `/trust-but-verify` to check that everything landed.
