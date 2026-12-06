@@ -1,10 +1,22 @@
 # Skills
 
-Agent skills for planning, reviewing, fixing, and verifying project work, using the portable `SKILL.md` format. Each skill lives in its own directory, ready to copy into a harness's skills location.
+Agent skills for planning, reviewing, fixing, and verifying project work, using the portable `SKILL.md` format. Each skill lives in its own directory, ready to copy into a harness's skills location. All seven skills are explicit-invocation only and will not auto-trigger in casual conversation or when mentioning, reviewing, or editing a skill.
 
-## Using skills together
+## At a glance
 
 Each review action should have one owning skill.
+
+| Skill | Owns | Edits files? |
+|---|---|---|
+| [boilerplan](boilerplan/SKILL.md) | Implementation planning before coding | No (plan only) |
+| [bughunter](bughunter/SKILL.md) | Finding and fixing material bugs | Yes (fixes & commits) |
+| [deslop](deslop/SKILL.md) | Reviewing for AI-slop, complexity, and drift | No (unless requested) |
+| [docpass](docpass/SKILL.md) | Auditing docs against code as ground truth | No (unless requested) |
+| [professor](professor/SKILL.md) | Rigorous, graded project critique | No |
+| [samepage](samepage/SKILL.md) | Aligning agent understanding via 3 Q&A rounds | No |
+| [trust-but-verify](trust-but-verify/SKILL.md) | Auditing an executed plan against artifacts | No |
+
+## Using skills together
 
 Use the skills individually or combine them as the work calls for it. For example:
 
@@ -17,7 +29,7 @@ These are examples, not a required sequence. The slash notation names the skills
 
 ## Compatibility
 
-This repository owns the skill definitions only. Harness-specific installation instructions and compatibility checks are owned by an external skill-installer project and are intentionally not duplicated here. The skills work from local evidence and reach outside resources, such as the web or third-party services, only for targeted checks in sessions that already do so.
+This repository contains only the portable `SKILL.md` definitions and leaves harness-specific installation and compatibility checks to your harness or installer. The skills work from local evidence and reach outside resources, such as the web or third-party services, only for targeted checks in sessions that already do so.
 
 ## [boilerplan](boilerplan/SKILL.md)
 
@@ -27,7 +39,7 @@ Used in place of restating the same planning boilerplate at the end of every req
 
 ## [bughunter](bughunter/SKILL.md)
 
-`bughunter` finds and fixes material bugs: wrong results, lost data, broken workflows, and crashes in the project's supported use. It reads all the code on each pass, fixes only confirmed bugs without adding tests or hardening, and repeats until a pass finds nothing worth fixing. A gitignored `.bughunter.md` file logs the run's progress, fixes, and open decisions.
+`bughunter` finds and fixes material bugs: wrong results, lost data, broken workflows, and crashes in the project's supported use. It reads all the code on each pass, edits confirmed bugs without asking (without adding tests or hardening), repeats until a pass finds nothing worth fixing (capped at 4 passes by default unless you set another limit), and commits its fixes when finished. A gitignored `.bughunter.md` file logs the run's progress, fixes, and open decisions.
 
 Used when repeated reviews keep turning up different issues and you want to reach a stable end state instead.
 
@@ -45,13 +57,13 @@ Used occasionally to deal with documentation drift.
 
 ## [professor](professor/SKILL.md)
 
-`professor` evaluates a project in the style of a grumpy, skeptical Ph.D. professor. Its structured review prioritizes correctness, then elegance, simplicity, and speed, while also examining security, usability, tests, and documentation. It concludes with a letter grade and actionable recommendations prioritized by severity.
+`professor` evaluates a project in the style of a grumpy, skeptical Ph.D. professor. Its structured, read-only review prioritizes correctness, then elegance, simplicity, and speed, while also examining security, usability, tests, and documentation. It concludes with a letter grade and actionable recommendations prioritized by severity.
 
 Used after major milestones for insightful, in-depth, and sometimes entertaining project reviews.
 
 ## [samepage](samepage/SKILL.md)
 
-`samepage` gets the agent on the same page as you about the current project or work in progress. After orienting itself, it asks three rounds of multiple-choice questions about what it understands least and what would most mislead it, which you answer with a compact reply such as `1A 2B 3A`. It checks its understanding before turning to direction, then summarizes what was confirmed and what remains open.
+`samepage` gets the agent on the same page as you about the current project or work in progress without modifying files. After orienting itself, it asks three rounds of multiple-choice questions about what it understands least and what would most mislead it, which you answer with a compact reply such as `1A 2B 3A`. It checks its understanding before turning to direction, then summarizes what was confirmed and what remains open.
 
 Used at the start of a session, after a long or compacted session, or whenever the agent seems to be working from the wrong picture.
 
